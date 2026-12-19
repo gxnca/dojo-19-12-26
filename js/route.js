@@ -12,23 +12,23 @@
 // Devolve a distância em linha reta entre dois sítios, em km.
 // Cada sítio tem um .x e um .y
 function distance(place1, place2) {
-    // TODO 2.1: Calcular a distância.
-    //
-    // Dica: Math.hypot(largura, altura) dá a distância em linha reta
-    // (usa o teorema de Pitágoras).
-    // Experimenta na consola do navegador:  Math.hypot(3, 4)
-    // Que contas tens de fazer com os .x e os .y para saber a largura e a altura?
+    const width = place2.x - place1.x;
+    const height = place2.y - place1.y;
+
+    // Não faz mal se a largura ou a altura forem negativas, porque o resultado é igual.
+    return Math.hypot(width, height);
 }
 
 // Devolve o comprimento de uma rota inteira, em km.
 function routeLength(route) {
-    // TODO 2.2: Criar uma variável para o total, a começar em 0.
+    let total = 0;
 
-    // TODO 2.3: Percorrer a rota e somar a distância de cada "salto":
-    // do sítio i para o sítio i + 1.
-    // Dica: uma rota com 4 sítios só tem 3 saltos. Onde é que o ciclo "for" tem de parar?
+    // Paramos um sítio antes do fim, porque o último já não tem "próximo".
+    for (let i = 0; i < route.length - 1; i++) {
+        total = total + distance(route[i], route[i + 1]);
+    }
 
-    // TODO 2.4: Devolver o total.
+    return total;
 }
 
 
@@ -37,30 +37,33 @@ function routeLength(route) {
 
 // Devolve a casa da lista que está mais perto do sítio onde estamos.
 function closestHouse(place, houses) {
-    // TODO 3.1: Encontrar a casa mais próxima.
-    //   a) Começar por fingir que a mais próxima é a primeira (houses[0]).
-    //   b) Percorrer todas as casas. Se alguma estiver mais perto, passa a ser essa.
-    //   c) Devolver a mais próxima.
-    // Dica: usa a função distance() que já fizeste.
+    let closest = houses[0];
+
+    for (const house of houses) {
+        if (distance(place, house) < distance(place, closest)) {
+            closest = house;
+        }
+    }
+
+    return closest;
 }
 
 // Devolve a rota da Andreia.
 function lazyRoute(houses) {
-    // Estas duas linhas já estão feitas. A rota começa no Polo Norte, e fazemos
-    // uma cópia da lista de casas, para podermos ir riscando as visitadas.
+    // Fazemos uma cópia da lista de casas, para podermos ir riscando as visitadas.
     const route = [NORTH_POLE];
     const toVisit = houses.slice();
 
-    // TODO 3.2: Enquanto houver casas por visitar (ciclo "while"):
-    //   a) descobrir onde estamos agora, que é o último sítio da rota;
-    //   b) descobrir a casa mais próxima com closestHouse();
-    //   c) acrescentá-la à rota;
-    //   d) riscá-la da lista toVisit.
-    // Dica: o último sítio é route[route.length - 1].
-    // Dica: para riscar uma casa:  toVisit.splice(toVisit.indexOf(casa), 1)
-    // Atenção: se te esqueceres de riscar a casa, o ciclo nunca mais acaba!
+    while (toVisit.length > 0) {
+        const current = route[route.length - 1];
+        const next = closestHouse(current, toVisit);
 
-    // TODO 3.3: Voltar ao Polo Norte e devolver a rota.
+        route.push(next);
+        toVisit.splice(toVisit.indexOf(next), 1);
+    }
+
+    route.push(NORTH_POLE);
+    return route;
 }
 
 
@@ -70,9 +73,13 @@ function lazyRoute(houses) {
 // Devolve quantas rotas existem com este número de casas.
 // Com 3 casas: 3 × 2 × 1 = 6. A esta conta chama-se fatorial.
 function countRoutes(numberOfHouses) {
-    // TODO 4.1: Calcular o fatorial.
-    // Dica: começa com um total de 1 e usa um ciclo "for" para multiplicar
-    // por 1, por 2, por 3, ... até numberOfHouses.
+    let total = 1;
+
+    for (let i = 1; i <= numberOfHouses; i++) {
+        total = total * i;
+    }
+
+    return total;
 }
 
 // Esta função já está feita, não precisas de mexer!
@@ -104,35 +111,57 @@ function allOrders(houses) {
 
 // Devolve a rota da Matilde, que é a mais curta de todas.
 function hardworkingRoute(houses) {
-    // TODO 4.2: Criar duas variáveis: a melhor rota até agora (null, ainda não há nenhuma)
-    // e os km da melhor rota (Infinity, ou seja, infinito: qualquer rota ganha a isto!).
+    let bestRoute = null;
+    let bestKm = Infinity;
 
-    // TODO 4.3: Para cada ordem de allOrders(houses):
-    //   a) criar a rota completa, com o Polo Norte no início e no fim;
-    //   b) medir a rota com routeLength();
-    //   c) se for mais curta do que a melhor, guardar a rota e os km.
-    // Dica: [NORTH_POLE, ...order, NORTH_POLE] cria uma lista com tudo seguido.
+    for (const order of allOrders(houses)) {
+        const route = [NORTH_POLE, ...order, NORTH_POLE];
+        const km = routeLength(route);
 
-    // TODO 4.4: Devolver a melhor rota.
+        if (km < bestKm) {
+            bestKm = km;
+            bestRoute = route;
+        }
+    }
+
+    return bestRoute;
 }
 
 
-// ---------------- DESAFIO 5 (opcional) ----------------
+// ---------------- DESAFIO 5 ----------------
 // A Sofia é esperta. Pega numa rota já feita e vai-lhe dando uns retoques.
 
 // Devolve uma rota nova, igual à que recebe, mas com o troço entre as
 // posições start e end (as duas incluídas) feito ao contrário.
 function reverseSection(route, start, end) {
-    // TODO 5.1: Inverter um troço da rota.
-    // Dica: corta a rota em três partes com .slice(): antes, o troço e depois.
-    // Vira o troço com .reverse() e junta tudo:  [...before, ...section, ...after]
-    // Atenção: o .slice(a, b) não inclui a posição b!
+    const before = route.slice(0, start);
+    // O slice() não inclui a última posição, por isso precisamos do + 1.
+    const section = route.slice(start, end + 1);
+    const after = route.slice(end + 1);
+
+    return [...before, ...section.reverse(), ...after];
 }
 
 // Devolve a rota depois dos retoques da Sofia.
 function improveRoute(route) {
-    // TODO 5.2: Experimentar inverter todos os troços possíveis, e ficar com a rota nova
-    // sempre que for mais curta. Repetir tudo até já nenhum troço melhorar a rota.
-    // Dica: precisas de dois ciclos "for" (um para o start e outro para o end) dentro de um "while".
-    // Atenção: o Polo Norte (a primeira e a última posição) não pode sair do sítio!
+    let best = route;
+    let improved = true;
+
+    while (improved) {
+        improved = false;
+
+        // O start e o end nunca chegam às pontas da lista, porque lá está o Polo Norte.
+        for (let start = 1; start < best.length - 2; start++) {
+            for (let end = start + 1; end < best.length - 1; end++) {
+                const candidate = reverseSection(best, start, end);
+
+                if (routeLength(candidate) < routeLength(best)) {
+                    best = candidate;
+                    improved = true;
+                }
+            }
+        }
+    }
+
+    return best;
 }

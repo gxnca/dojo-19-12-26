@@ -61,18 +61,37 @@ function saveHouses(houses) {
 
 // Devolve o nome da casa número index: 0 → "A", 1 → "B", 2 → "C", ...
 function houseName(index) {
-    // TODO 1.1: Transformar o número numa letra.
-    //
-    // Lembras-te do "A".charCodeAt(0), da última sessão? Dava 65.
-    // Agora queremos o contrário: de um número para uma letra.
-    // Experimenta na consola do navegador:  String.fromCharCode(65)  e  String.fromCharCode(66)
+    // O código do "A" é 65, o do "B" é 66, ...
+    return String.fromCharCode(65 + index);
 }
 
 // Acrescenta uma casa à aldeia, na posição (x, y).
 function addHouse(x, y) {
-    // TODO 1.2: a) Ir buscar a lista de casas com getHouses().
-    //           b) Acrescentar à lista uma casa nova (método .push()), com esta forma:
-    //              { name: "...", x: ..., y: ... }
-    //           c) Guardar a lista com saveHouses().
-    // Dica: se a aldeia já tem 3 casas, a nova é a número 3 (porque começamos a contar no 0).
+    const houses = getHouses();
+
+    // A primeira casa é a número 0, por isso o tamanho da lista é o número da próxima.
+    houses.push({
+        name: houseName(houses.length),
+        x: x,
+        y: y
+    });
+
+    saveHouses(houses);
+}
+
+
+// ---------------- BÓNUS: apagar uma casa ----------------
+
+// Apaga a casa com este nome e dá nomes novos às que ficam (A, B, C, ...),
+// senão a próxima casa podia ficar com um nome repetido.
+function removeHouse(name) {
+    const houses = getHouses().filter(function (house) {
+        return house.name !== name;
+    });
+
+    for (let i = 0; i < houses.length; i++) {
+        houses[i].name = houseName(i);
+    }
+
+    saveHouses(houses);
 }

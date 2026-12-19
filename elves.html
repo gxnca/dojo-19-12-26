@@ -36,9 +36,10 @@
             <button type="button" class="btn btn-first" id="lazy-button">Andreia, vai!</button>
 
             <div class="results">
-                <!-- TODO 3.4 (HTML): Falta a caixa dos quilómetros da Andreia!
-                     Copia a caixa da rota, aqui em baixo, e muda o texto da etiqueta para "Quilómetros".
-                     O <span> do resultado tem de ter id="lazy-km" e class="result-value big". -->
+                <div class="result-box wide">
+                    <span class="result-label">Quilómetros</span>
+                    <span class="result-value big" id="lazy-km">-</span>
+                </div>
                 <div class="result-box wide">
                     <span class="result-label">Rota</span>
                     <span class="result-value small" id="lazy-route">-</span>
@@ -72,6 +73,9 @@
                     <span class="result-value small" id="hard-route">-</span>
                 </div>
             </div>
+
+            <!-- Bónus: previsão do tempo -->
+            <p class="hint" id="hard-forecast"></p>
         </section>
 
         <!-- ================= DESAFIO 5 ================= -->
@@ -92,6 +96,23 @@
                     <span class="result-value small" id="clever-route">-</span>
                 </div>
             </div>
+        </section>
+
+        <!-- ================= BÓNUS ================= -->
+        <section class="card">
+            <span class="badge">Bónus</span>
+            <h2>Quadro das duendes</h2>
+
+            <table class="scores">
+                <thead>
+                    <tr><th>Duende</th><th>Quilómetros</th><th>A magia chegou?</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Andreia</td><td id="score-lazy-km">-</td><td id="score-lazy-magic">-</td></tr>
+                    <tr><td>Matilde</td><td id="score-hard-km">-</td><td id="score-hard-magic">-</td></tr>
+                    <tr><td>Sofia</td><td id="score-clever-km">-</td><td id="score-clever-magic">-</td></tr>
+                </tbody>
+            </table>
         </section>
     </main>
 

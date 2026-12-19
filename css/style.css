@@ -402,3 +402,18 @@ h2::before,
         font-size: 1.9rem;
     }
 }
+
+/* ---------- Bónus ---------- */
+
+.scores {
+    width: 100%;
+    margin-top: 1rem;
+    border-collapse: collapse;
+}
+
+.scores th,
+.scores td {
+    padding: 0.6rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}

@@ -25,37 +25,94 @@ function routeToText(route) {
 
 // ---------------- DESAFIO 3 ----------------
 
-// TODO 3.5: Criar uma função async runLazyElf() que:
-//   a) descobre a rota da Andreia com lazyRoute(houses);
-//   b) mostra os km em "lazy-km" (arredondados!) e a rota em "lazy-route",
-//      com a ajuda de routeToText();
-//   c) manda o trenó voar:  await flyRoute(route)
+// Mostra a rota da Andreia e manda o trenó voar.
+// É "async" porque usa "await" para esperar pelo fim do voo.
+async function runLazyElf() {
+    const route = lazyRoute(houses);
+    const km = routeLength(route);
 
+    document.getElementById("lazy-km").textContent = Math.round(km) + " km";
+    document.getElementById("lazy-route").textContent = routeToText(route);
+    showScore("lazy", km);
 
-// TODO 3.6: Chamar runLazyElf() quando o Ninja clica no botão "lazy-button".
-// Dica: elemento.addEventListener("click", nomeDaFuncao)
+    await flyRoute(route);
+}
 
+document.getElementById("lazy-button").addEventListener("click", runLazyElf);
 
 
 // ---------------- DESAFIO 4 ----------------
 
-// TODO 4.5: Criar uma função async runHardworkingElf() que:
-//   a) mostra em "hard-count" quantas rotas há, com countRoutes();
-//   b) guarda a hora de início:  const start = performance.now();
-//   c) descobre a rota da Matilde com hardworkingRoute(houses);
-//   d) calcula quanto tempo passou:  performance.now() - start  (em milissegundos)
-//      e mostra-o em "hard-time";
-//   e) mostra os km em "hard-km" e a rota em "hard-route";
-//   f) manda o trenó voar.
+// Mostra a rota da Matilde, quantas rotas ela testou e quanto tempo demorou.
+async function runHardworkingElf() {
+    const count = countRoutes(houses.length);
+    document.getElementById("hard-count").textContent = count;
+
+    // O cronómetro só mede a procura da rota, e não o voo do trenó.
+    const start = performance.now();
+    const route = hardworkingRoute(houses);
+    const milliseconds = performance.now() - start;
+    const km = routeLength(route);
+
+    document.getElementById("hard-time").textContent = Math.round(milliseconds) + " ms";
+    document.getElementById("hard-km").textContent = Math.round(km) + " km";
+    document.getElementById("hard-route").textContent = routeToText(route);
+    showScore("hard", km);
+    showForecast(count, milliseconds);
+
+    await flyRoute(route);
+}
+
+document.getElementById("hard-button").addEventListener("click", runHardworkingElf);
 
 
-// TODO 4.6: Chamar runHardworkingElf() quando o Ninja clica no botão "hard-button".
+// ---------------- DESAFIO 5 ----------------
+
+// A Sofia começa com a rota da Andreia e melhora-a.
+async function runCleverElf() {
+    const route = improveRoute(lazyRoute(houses));
+    const km = routeLength(route);
+
+    document.getElementById("clever-km").textContent = Math.round(km) + " km";
+    document.getElementById("clever-route").textContent = routeToText(route);
+    showScore("clever", km);
+
+    await flyRoute(route);
+}
+
+document.getElementById("clever-button").addEventListener("click", runCleverElf);
 
 
+// ---------------- BÓNUS: quadro das duendes ----------------
 
-// ---------------- DESAFIO 5 (opcional) ----------------
-// Só depois de os Desafios 3 e 4 estarem a funcionar.
+// Escreve no quadro os km de uma duende e se a magia chegou.
+function showScore(elf, km) {
+    document.getElementById("score-" + elf + "-km").textContent = Math.round(km) + " km";
 
-// TODO 5.3: Criar uma função async runCleverElf() que pega na rota da Andreia,
-// a melhora com improveRoute(), mostra o resultado em "clever-km" e "clever-route"
-// e manda o trenó voar. Depois, ligá-la ao botão "clever-button".
+    if (km <= MAX_KM) {
+        document.getElementById("score-" + elf + "-magic").textContent = "Natal salvo";
+    } else {
+        document.getElementById("score-" + elf + "-magic").textContent = "Sem magia";
+    }
+}
+
+
+// ---------------- BÓNUS: previsão do tempo da Matilde ----------------
+
+// Usa a velocidade que acabámos de medir para adivinhar quanto demorariam 15 e 20 casas.
+function showForecast(count, milliseconds) {
+    const forecast = document.getElementById("hard-forecast");
+
+    // Com poucas casas é tão rápido que o cronómetro não consegue medir bem.
+    if (milliseconds < 20) {
+        forecast.textContent = "Para uma previsão, experimenta uma aldeia com 8 ou 9 casas.";
+        return;
+    }
+
+    const routesPerDay = count / milliseconds * 1000 * 60 * 60 * 24;
+    const days = Math.round(countRoutes(15) / routesPerDay);
+    const years = Math.round(countRoutes(20) / routesPerDay / 365);
+
+    forecast.textContent = "A esta velocidade, 15 casas demoravam " + days.toLocaleString("pt-PT")
+        + " dias e 20 casas demoravam " + years.toLocaleString("pt-PT") + " anos!";
+}

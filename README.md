@@ -2,6 +2,8 @@
 
 **CoderDojo Braga - Desenvolvimento Web: o caminho mais curto**
 
+> **Ramo `mentor`**: estás a ver a **solução completa** (desafios e bónus). O guia da sessão está em **[docs/mentores.md](docs/mentores.md)**. O projeto para os Ninjas está no ramo `main`. O resto deste README é o texto que os Ninjas recebem.
+
 Olá, Ninja! É véspera de Natal e o Pai Natal tem um problema: tem de sair do **Polo Norte**, deixar presentes em todas as casas e voltar, mas o trenó só tem magia para **900 km**. Hoje vais construir a **Aldeia de Natal**, um site onde desenhas a aldeia, escolhes a rota do trenó e ensinas três duendes a encontrar o caminho mais curto.
 
 > Este problema é muito conhecido e chama-se **Problema do Caixeiro-Viajante** (em inglês, *Traveling Salesman Problem*).

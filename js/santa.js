@@ -42,27 +42,41 @@ function isFinished() {
 
 // ---------------- DESAFIO 2 ----------------
 
+const routeKm = document.getElementById("route-km");
+
 // Desenha a rota e mostra os km.
 function updateRoute() {
-    // TODO 2.6: a) Desenhar a rota com drawRoute().
-    //           b) Calcular os km com routeLength().
-    //           c) Mostrar os km em "route-km", arredondados com Math.round().
-    //           d) Atualizar a barra da magia com showMagic().
+    const km = routeLength(route);
 
-    // TODO 2.9: Se a viagem acabou (isFinished()), comparar os km com MAX_KM
-    // e mostrar uma mensagem: "Natal salvo!" ou "Fiquei sem magia!".
+    drawRoute(route);
+    routeKm.textContent = Math.round(km) + " km";
+    showMagic(km);
+
+    if (!isFinished()) {
+        showMessage("", "");
+    } else if (km <= MAX_KM) {
+        showMessage("Natal salvo! A viagem teve " + Math.round(km) + " km.", "success");
+    } else {
+        showMessage("Fiquei sem magia! Foram " + Math.round(km) + " km e só dava para " + MAX_KM + ".", "error");
+    }
 }
 
 // Esta função corre quando o Ninja clica numa casa ou no Polo Norte.
 // O place é o sítio onde clicou.
 function visitPlace(place) {
-    // TODO 2.7: Há cliques que não valem. Nestes casos, mostrar um erro e parar:
-    //   a) clicou no Polo Norte (place === NORTH_POLE), mas ainda faltam casas;
-    //   b) clicou numa casa que já está na rota.
-    // Dica: antes de voltar ao Polo, a rota tem de ter houses.length + 1 sítios.
-    // Dica: route.includes(place) diz se um sítio já está na rota.
+    if (place === NORTH_POLE) {
+        // Só se volta ao Polo depois de visitar todas as casas.
+        if (route.length < houses.length + 1) {
+            showMessage("Ainda faltam casas! Só depois é que voltas ao Polo Norte.", "error");
+            return;
+        }
+    } else if (route.includes(place)) {
+        showMessage("Já deixaste presentes na casa " + place.name + ".", "error");
+        return;
+    }
 
-    // TODO 2.8: Acrescentar o sítio à rota e atualizar a página.
+    route.push(place);
+    updateRoute();
 }
 
 // Esta parte já está feita. Liga os cliques no mapa à tua função visitPlace().
@@ -73,8 +87,25 @@ onPlaceClick(function (place) {
     }
 });
 
-// TODO 2.10: Quando o Ninja clicar no botão "reset-route" (criado no TODO 2.5):
-//   a) pôr a rota outra vez só com o Polo Norte;
-//   b) apagar a mensagem, com showMessage("", "");
-//   c) atualizar a página.
-// Dica: elemento.addEventListener("click", function () { ... })
+document.getElementById("reset-route").addEventListener("click", function () {
+    route = [NORTH_POLE];
+    updateRoute();
+});
+
+
+// ---------------- BÓNUS: mudar as cores das luzes ----------------
+
+const palettes = [
+    ["#ff4d4d", "#ffd24d", "#4ddb7a", "#4db8ff"],
+    ["#ffe9a8", "#ffd24d"],
+    ["#ffffff", "#8fd3ff", "#4db8ff"],
+    ["#ff4d4d", "#ffffff"]
+];
+let paletteNumber = 0;
+
+document.getElementById("change-lights").addEventListener("click", function () {
+    // O resto da divisão faz-nos voltar à primeira paleta depois da última.
+    paletteNumber = (paletteNumber + 1) % palettes.length;
+    lightColors = palettes[paletteNumber];
+    drawRoute(route);
+});

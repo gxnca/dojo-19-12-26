@@ -14,34 +14,36 @@ function showMessage(text, type) {
 
 // ---------------- DESAFIO 1 ----------------
 
-// TODO 1.3: Guardar numa constante o elemento "house-count", onde vai aparecer o número de casas.
-// Dica: document.getElementById("...")
-
+const houseCount = document.getElementById("house-count");
 
 // Desenha as casas e mostra quantas são.
 function updateVillage() {
-    // TODO 1.4: a) Ir buscar as casas com getHouses().
-    //           b) Desenhá-las no mapa com drawHouses().
-    //           c) Mostrar quantas são em "house-count" (propriedade .textContent).
+    const houses = getHouses();
+
+    drawHouses(houses);
+    houseCount.textContent = houses.length;
 }
 
-// TODO 1.5: Chamar updateVillage(), para a aldeia guardada aparecer logo ao abrir a página.
-
+// Assim a aldeia guardada aparece logo ao abrir a página.
+updateVillage();
 
 // Esta função corre quando o Ninja clica na neve.
 // O sítio do clique está em position.x e position.y
 onMapClick(function (position) {
-    // TODO 1.6: Se a aldeia já tiver MAX_HOUSES casas, mostrar uma mensagem de erro e parar.
-    // Dica: para parar a função a meio usa "return;"
+    if (getHouses().length >= MAX_HOUSES) {
+        showMessage("A aldeia está cheia! Só cabem " + MAX_HOUSES + " casas.", "error");
+        return;
+    }
 
-    // TODO 1.7: Acrescentar a casa com addHouse() e atualizar a página.
+    addHouse(position.x, position.y);
+    updateVillage();
+    showMessage("", "");
 });
 
 
 // ---------------- Já está feito ----------------
 
 // Os botões das aldeias prontas e o botão de apagar.
-// Usam a tua função updateVillage(), por isso só se vê o resultado depois do TODO 1.4!
 const villageButtons = document.querySelectorAll(".example");
 
 for (const button of villageButtons) {
@@ -54,6 +56,57 @@ for (const button of villageButtons) {
 
 document.getElementById("clear-village").addEventListener("click", function () {
     saveHouses([]);
+    updateVillage();
+    showMessage("", "");
+});
+
+
+// ---------------- BÓNUS: aldeia aleatória ----------------
+
+// Devolve um número inteiro ao acaso entre min e max.
+function randomNumber(min, max) {
+    return min + Math.floor(Math.random() * (max - min + 1));
+}
+
+// Procura ao acaso uma posição que não fique em cima do Polo nem de outra casa.
+function randomPosition() {
+    const places = [NORTH_POLE, ...getHouses()];
+    let position;
+    let tooClose = true;
+
+    while (tooClose) {
+        position = { x: randomNumber(30, 450), y: randomNumber(50, 320) };
+
+        tooClose = places.some(function (place) {
+            return distance(place, position) < 45;
+        });
+    }
+
+    return position;
+}
+
+document.getElementById("random-village").addEventListener("click", function () {
+    saveHouses([]);
+
+    for (let i = 0; i < 7; i++) {
+        const position = randomPosition();
+        addHouse(position.x, position.y);
+    }
+
+    updateVillage();
+    showMessage("", "");
+});
+
+
+// ---------------- BÓNUS: apagar uma casa com um clique ----------------
+
+onPlaceClick(function (place) {
+    if (place === NORTH_POLE) {
+        showMessage("O Polo Norte não se pode apagar!", "error");
+        return;
+    }
+
+    removeHouse(place.name);
     updateVillage();
     showMessage("", "");
 });
