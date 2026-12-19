@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aldeia de Natal - Pai Natal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">Aldeia de Natal</a>
+        <nav>
+            <a href="index.html">Aldeia</a>
+            <a href="santa.html" class="active">Pai Natal</a>
+            <a href="elves.html">Duendes</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <!-- ================= DESAFIO 2 ================= -->
+        <section class="card" id="challenge-2">
+            <span class="badge">Desafio 2</span>
+            <h1>Tu és o Pai Natal!</h1>
+            <p>Clica nas casas pela ordem em que as queres visitar. No fim, clica no Polo Norte para voltar.
+                Atenção: o trenó só tem magia para 900 km!</p>
+
+            <svg class="map" id="map" role="img" aria-label="Mapa da aldeia"></svg>
+
+            <div class="magic">
+                <div class="magic-fill" id="magic-fill"></div>
+            </div>
+            <p class="hint" id="magic-text"></p>
+
+            <!-- As mensagens de sucesso e de erro aparecem aqui. -->
+            <p class="message" id="route-message"></p>
+
+            <div class="results">
+                <div class="result-box wide">
+                    <span class="result-label">Quilómetros</span>
+                    <span class="result-value big" id="route-km">-</span>
+                </div>
+            </div>
+
+            <!-- TODO 2.5 (HTML): Cria aqui um botão para recomeçar a viagem.
+                 Tem de ter id="reset-route". Experimenta dar-lhe class="btn btn-secondary". -->
+        </section>
+    </main>
+
+    <script src="js/village.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/route.js"></script>
+    <script src="js/santa.js"></script>
+</body>
+</html>

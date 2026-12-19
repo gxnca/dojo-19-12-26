@@ -1,0 +1,404 @@
+/* ==========================================================
+   Aldeia de Natal - folha de estilos
+   Podes mexer à vontade: muda cores, tamanhos, o que quiseres!
+   ========================================================== */
+
+/* As cores do site estão todas aqui. Experimenta mudá-las! */
+:root {
+    --purple: #722ed1;
+    --purple-dark: #5b23a8;
+    --dark: #333333;
+    --text: #171717;
+    --muted: #5f5f5f;
+    --line: #dddddd;
+    --light: #f5f5f5;
+    --mono: Consolas, "Courier New", monospace;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--text);
+    background: white;
+}
+
+a {
+    color: var(--purple);
+}
+
+code {
+    font-family: var(--mono);
+}
+
+/* ---------- Cabeçalho e navegação ---------- */
+
+.site-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 2.5rem;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+}
+
+nav a {
+    font-weight: 500;
+    color: var(--text);
+    text-decoration: none;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--purple);
+}
+
+/* ---------- Estrutura da página ---------- */
+
+.container {
+    flex: 1;
+    width: 100%;
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 4rem;
+}
+
+h1,
+h2 {
+    margin: 0 0 0.5rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
+h1 {
+    font-size: 2.4rem;
+}
+
+h2,
+.card h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+}
+
+/* A barra roxa antes dos títulos, como no site do CoderDojo Braga. */
+h2::before,
+.card h1::before {
+    content: "|";
+    margin-right: 0.5rem;
+    color: var(--purple);
+}
+
+.hero {
+    padding: 2rem 0 1rem;
+}
+
+.hero p {
+    margin: 0;
+    font-size: 1.1rem;
+    color: var(--muted);
+}
+
+/* Cada desafio é uma secção da página. */
+.card {
+    margin-top: 3.5rem;
+}
+
+.card p {
+    margin: 0 0 1rem;
+    color: var(--muted);
+}
+
+/* A etiqueta "Desafio 1", "Desafio 2", ... */
+.badge {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--purple);
+}
+
+/* ---------- Botões ---------- */
+
+.btn {
+    display: inline-block;
+    margin-top: 1.5rem;
+    padding: 0.65rem 1.75rem;
+    font: inherit;
+    font-weight: 600;
+    color: white;
+    background: var(--purple);
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.btn:hover {
+    background: var(--purple-dark);
+}
+
+.btn-secondary {
+    background: var(--dark);
+}
+
+.btn-secondary:hover {
+    background: black;
+}
+
+/* Botões pequenos (por exemplo, os das aldeias prontas). */
+.btn-small {
+    margin-top: 0;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text);
+    background: white;
+    border: 1px solid #bbbbbb;
+    border-radius: 8px;
+}
+
+.btn-small:hover {
+    background: var(--light);
+}
+
+/* ---------- Mensagens de sucesso e de erro ---------- */
+
+.card .message {
+    margin: 1rem 0 0;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+/* Uma mensagem vazia fica escondida. */
+.card .message:empty {
+    display: none;
+}
+
+.card .message.success {
+    color: #17663a;
+    background: #edf8f1;
+    border-color: #a9d9bc;
+}
+
+.card .message.error {
+    color: #a12020;
+    background: #fdf0f0;
+    border-color: #ecb4b4;
+}
+
+/* ---------- Resultados ---------- */
+
+.results {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+.result-box {
+    min-width: 0;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+}
+
+.result-box.wide {
+    grid-column: 1 / -1;
+}
+
+.result-label {
+    display: block;
+    margin-bottom: 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+}
+
+.result-value {
+    font-family: var(--mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.result-value.small {
+    font-size: 0.95rem;
+    font-weight: 400;
+}
+
+.result-value.big {
+    font-size: 2rem;
+    color: var(--purple);
+}
+
+.examples {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.card p.hint {
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+}
+
+/* Botão logo a seguir à descrição de um desafio. */
+.btn-first {
+    margin-top: 0;
+}
+
+/* ---------- O mapa ---------- */
+
+.map {
+    display: block;
+    width: 100%;
+    border-radius: 12px;
+    user-select: none;
+}
+
+.snow-clickable {
+    cursor: crosshair;
+}
+
+.places-clickable .place {
+    cursor: pointer;
+}
+
+.place-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-anchor: middle;
+    fill: white;
+}
+
+/* As janelas acendem-se e o presente aparece quando o Pai Natal visita a casa. */
+.window {
+    fill: #3a2a3f;
+}
+
+.house.visited .window {
+    fill: #ffd24d;
+}
+
+.gift {
+    visibility: hidden;
+}
+
+.house.visited .gift {
+    visibility: visible;
+}
+
+.sleigh {
+    pointer-events: none;
+    transition: transform 0.6s ease-in-out;
+}
+
+.wire {
+    stroke: #0d1830;
+    stroke-width: 1.5;
+}
+
+.light {
+    animation: twinkle 1.6s infinite;
+}
+
+@keyframes twinkle {
+    50% {
+        opacity: 0.45;
+    }
+}
+
+.snow {
+    fill: white;
+    pointer-events: none;
+}
+
+.snow circle {
+    opacity: 0.8;
+    animation: snowfall linear infinite;
+}
+
+@keyframes snowfall {
+    to {
+        transform: translate(20px, 370px);
+    }
+}
+
+/* A barra da magia do trenó. */
+.magic {
+    height: 10px;
+    margin-top: 1rem;
+    border-radius: 5px;
+    background: var(--light);
+    overflow: hidden;
+}
+
+.magic-fill {
+    height: 100%;
+    width: 100%;
+    background: #2e8b57;
+    transition: width 0.6s;
+}
+
+.magic-fill.low {
+    background: #c62828;
+}
+
+/* Para quem prefere páginas sem animações. */
+@media (prefers-reduced-motion: reduce) {
+    .light {
+        animation: none;
+    }
+
+    .snow {
+        display: none;
+    }
+
+    .sleigh,
+    .magic-fill {
+        transition: none;
+    }
+}
+
+/* ---------- Ecrãs pequenos ---------- */
+
+@media (max-width: 560px) {
+    h1 {
+        font-size: 1.9rem;
+    }
+}

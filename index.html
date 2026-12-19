@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aldeia de Natal - Construir a aldeia</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">Aldeia de Natal</a>
+        <nav>
+            <a href="index.html" class="active">Aldeia</a>
+            <a href="santa.html">Pai Natal</a>
+            <a href="elves.html">Duendes</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Bem-vindo à Aldeia de Natal!</h1>
+            <p>É véspera de Natal e o Pai Natal tem de visitar todas as casas antes de o Sol nascer.
+                Vamos ajudá-lo a encontrar o caminho mais curto!</p>
+        </section>
+
+        <!-- ================= DESAFIO 1 ================= -->
+        <section class="card" id="challenge-1">
+            <span class="badge">Desafio 1</span>
+            <h2>Construir a aldeia</h2>
+            <p>Clica na neve para construir uma casa. Cabem 9 casas na aldeia.</p>
+
+            <svg class="map" id="map" role="img" aria-label="Mapa da aldeia"></svg>
+
+            <!-- As mensagens de erro aparecem aqui. -->
+            <p class="message" id="village-message"></p>
+
+            <div class="examples">
+                Aldeias prontas:
+                <button type="button" class="btn btn-small example" data-village="reindeer">Aldeia das renas</button>
+                <button type="button" class="btn btn-small example" data-village="trap">Aldeia armadilha</button>
+                <button type="button" class="btn btn-small" id="clear-village">Apagar tudo</button>
+            </div>
+
+            <div class="results">
+                <div class="result-box wide">
+                    <span class="result-label">Casas na aldeia</span>
+                    <span class="result-value big" id="house-count">-</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/village.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/route.js"></script>
+    <script src="js/builder.js"></script>
+</body>
+</html>

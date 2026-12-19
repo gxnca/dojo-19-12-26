@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aldeia de Natal - Duendes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="site-header">
+        <a class="logo" href="index.html">Aldeia de Natal</a>
+        <nav>
+            <a href="index.html">Aldeia</a>
+            <a href="santa.html">Pai Natal</a>
+            <a href="elves.html" class="active">Duendes</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>As duendes ao trabalho</h1>
+            <p>Cada duende tem a sua ideia para encontrar o caminho. Qual delas salva o Natal?</p>
+        </section>
+
+        <section class="card">
+            <svg class="map" id="map" role="img" aria-label="Mapa da aldeia"></svg>
+            <p class="message" id="elves-message"></p>
+        </section>
+
+        <!-- ================= DESAFIO 3 ================= -->
+        <section class="card" id="challenge-3">
+            <span class="badge">Desafio 3</span>
+            <h2>Andreia, a preguiçosa</h2>
+            <p>"Vamos sempre para a casa mais próxima que ainda não visitámos!"</p>
+
+            <button type="button" class="btn btn-first" id="lazy-button">Andreia, vai!</button>
+
+            <div class="results">
+                <!-- TODO 3.4 (HTML): Falta a caixa dos quilómetros da Andreia!
+                     Copia a caixa da rota, aqui em baixo, e muda o texto da etiqueta para "Quilómetros".
+                     O <span> do resultado tem de ter id="lazy-km" e class="result-value big". -->
+                <div class="result-box wide">
+                    <span class="result-label">Rota</span>
+                    <span class="result-value small" id="lazy-route">-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DESAFIO 4 ================= -->
+        <section class="card" id="challenge-4">
+            <span class="badge">Desafio 4</span>
+            <h2>Matilde, a trabalhadora</h2>
+            <p>"Experimentamos todas as rotas possíveis e escolhemos a mais curta!"</p>
+
+            <button type="button" class="btn btn-first" id="hard-button">Matilde, vai!</button>
+
+            <div class="results">
+                <div class="result-box wide">
+                    <span class="result-label">Quilómetros</span>
+                    <span class="result-value big" id="hard-km">-</span>
+                </div>
+                <div class="result-box">
+                    <span class="result-label">Rotas testadas</span>
+                    <span class="result-value" id="hard-count">-</span>
+                </div>
+                <div class="result-box">
+                    <span class="result-label">Tempo</span>
+                    <span class="result-value" id="hard-time">-</span>
+                </div>
+                <div class="result-box wide">
+                    <span class="result-label">Rota</span>
+                    <span class="result-value small" id="hard-route">-</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= DESAFIO 5 ================= -->
+        <section class="card" id="challenge-5">
+            <span class="badge">Desafio 5 (opcional)</span>
+            <h2>Sofia, a esperta</h2>
+            <p>"Pego na rota da Andreia e vou-lhe dando uns retoques, até ficar mais curta!"</p>
+
+            <button type="button" class="btn btn-first" id="clever-button">Sofia, vai!</button>
+
+            <div class="results">
+                <div class="result-box wide">
+                    <span class="result-label">Quilómetros</span>
+                    <span class="result-value big" id="clever-km">-</span>
+                </div>
+                <div class="result-box wide">
+                    <span class="result-label">Rota</span>
+                    <span class="result-value small" id="clever-route">-</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/village.js"></script>
+    <script src="js/map.js"></script>
+    <script src="js/route.js"></script>
+    <script src="js/elves.js"></script>
+</body>
+</html>
